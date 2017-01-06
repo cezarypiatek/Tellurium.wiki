@@ -8,10 +8,29 @@ The idea behind MvcPages is to used the same set of good practices from creating
 1. Create UnitTest project.
 2. Add reference to your Web project.
 3. Add reference to your favourite test freamework (NUnit, XUnit, MSTest etc.).
-4. Install MaintainableSelenium.MvcPages package from nuget
-5. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicetely or from **mantainableSeleniumConfiguration** section in app.config.
-6. Create BrowserAdapter using configuration.
-7. Perform UI interaction using BrowserAdapter instance.
+4. Install MaintainableSelenium.MvcPages from Nuget
+5. Download Selenium driver for your browser
+	* Firefox
+	  Selenium support Firefox out of the box. You don't need to download anything.
+    * Chrome
+   	  http://chromedriver.storage.googleapis.com/index.html
+    * InternetExplorer
+      http://selenium-release.storage.googleapis.com/index.html
+    * Opera
+  	  https://github.com/operasoftware/operachromiumdriver/releases
+    * PhantomJS
+      http://phantomjs.org/download.html
+      PhantomJS containst embeded selenium driver (GhostDriver)
+    * Edge
+      https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
+  
+  You can automatically download driver using **Install-SeleniumWebDriver** command from Nuget package console
+  ```ps
+  	Install-SeleniumWebDriver -Browser Chrome
+```
+6. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **mantainableSeleniumConfiguration** section in app.config.
+7. Create BrowserAdapter using configuration.
+8. Perform UI interaction using BrowserAdapter instance.
 
 Sample configuration in app.config
 
@@ -48,6 +67,24 @@ public class SampleFormTest
 }
 ```
 
+If you want to automatically save screenshot when exception occures use **BrowserAdapter.Execute** method to perform your  page interaction code
+
+```cs
+[TestFixture]
+public class SampleFormTest
+{
+    [Test]
+    public void should_be_able_to_run_test_with_configuration_from_file()
+    {
+    	var testExecutionPath = TestContext.CurrentContext.TestDirectory;
+        var browserAdapterConfig = BrowserAdapterConfig.FromAppConfig(testExecutionPath);
+        BrowserAdapter.Execute(browserAdapterConfig, (browserAdapter) => {
+        	    //Perform test
+        });
+    }
+}
+```
+
 ####Navigation
 In order to open given page in browser use **NavigateTo** function and pass an Expression which represents given controller's action
 
@@ -58,17 +95,38 @@ private static void OpenDocumentsList(IBrowserAdapter browser)
 }
 ```
 
-#### Sample interaction with form
+You can also reload current page
+```cs
+browser.RefreshPage();
+```
+
+####Mouse gestures
+Currently there is a support for the following mouse actions:
 
 ```cs
-var loginForm = browser.GetForm<LoginUserDTO>(AuthenticationUIElementIds.AuthenticationForm);
+void ClickOn(string elementId);
+void HoverOn(string elementId);
+```
+To support interaction which better reflects real user behaviour there are equivalent methods which accepts text within expected element
+
+```cs
+void ClickOnElementWithText(string text);
+void HoverOnElementWithText(string text);
+```
+
+
+#### Interaction with form
+In ASP.NET MVC each form is associated with given ViewModel (or DTO). To interact with form you have to get form reference using **GetForm** ** method. Sample interaction with form can be perform as follows:
+
+```cs
+var loginForm = browser.GetForm<LoginUserDTO>(AuthenticationUIElementsIds.AuthenticationForm);
 loginForm.SetFieldValue(x => x.Login, "John Doe");
 loginForm.SetFieldValue(x => x.Password, "secret");
 loginForm.ClickOnElementWithText("Sign in");
 ```
 
 Where **LoginUserDTO** is a model connected with your form.
-**AuthenticationUIElementsIds.AuthenticationForm** const holds string with form id. Always use strings to represents field values and label to locate buttons in order to better reflects real user interaction with a page.
+**AuthenticationUIElementsIds.AuthenticationForm** const holds string with form id. 
 
 ####Handling different types of form inputs
 In order to hadnle different types of form inputs MvcForms introduces notion of Input Adapters.
@@ -103,7 +161,7 @@ using (var browser = BrowserAdapter.Create(browserAdapterConfig))
 ~~~
 
 ####Set Retries
-Sometime Selenium failed trying to set field value. To mitigate this nondeterministic failures MvcForms try to detect that situation on retry set field value. To be able to that input adapter must meet the folowing requirements:
+Sometimes Selenium failed trying to set field value. To mitigate this nondeterministic failures MvcForms try to detect that situation on retry set field value. To be able to that input adapter must meet the folowing requirements:
 - Return **true** value from **SupportSetRetry()** method
 - Provide full implementation of **GetValue(IWebElement webElement)** method (should return the same value as he receive in **SetValue(IWebElement webElement, string value)** method.
 
@@ -114,13 +172,18 @@ In order to wait for field value change use **FieldValueWatcher**
 
 ```cs
 //Start observing field value
-var grossValueWatcher = sampleForm.GetFieldValueWatcher(x => x.Price.PerUnitGross);
+var amountGrossWatcher = sampleForm.GetFieldValueWatcher(x => x.AmountGross);
 
 //Interact with page
-createObjectForm.SetFieldValue(x => x.Price.PerUnitNett, "23000", AfterFieldValueSet.Blur);
+sampleForm.SetFieldValue(x => x.AmountNett, "23000", AfterFieldValueSet.Blur);
 
-//Wait until field 'Price.PerUnitGross' change
-grossValueWatcher.WaitForValueChange();
+//Wait until field 'AmountGross' change
+amountGrossWatcher.WaitForValueChange();
+```
+You can also use a shorthand version as follows:
+
+```cs
+sampleForm.AffectValueWith(x => x.AmountGross, () => sampleForm.SetFieldValue(x => x.AmountNett, "23000", AfterFieldValueSet.Blur);
 ```
 
 ####Wait for content change
@@ -128,16 +191,32 @@ If you want to wait for some DOM mutation (ex. replace or modification of conten
 
 ```cs
 private static void TestListFilter(IBrowserAdapter browser)
-{
-    //Create a changeWatcher and start observing
-    var listWatcher = browser.WatchForContentChange(SampleListUIElementsIds.List);
-    
+{    
     //Interact with page
     var listFilterForm = browser.GetForm<ListFilterVM>(SampleListUIElementsIds.Filter);
     listFilterForm.SetFieldValue(x => x.Name, "test");
+ 
+    //Create a changeWatcher and start observing
+    var listWatcher = browser.WatchForContentChange(SampleListUIElementsIds.List);
+ 	
+    //Perform action that should have impact on element with id SampleListUIElementsIds.List
     listFilterForm.ClickOnElementWithText("Search");
     
     //Wait untilt DOM change
     listWatcher.WaitForChange();
+}
+```
+
+Instead of creating watcher and awaiting each time you can use **AffectElementWith** method which represents pattern StartObserving-Perform-WaitForChange
+
+```cs
+private static void TestListFilter(IBrowserAdapter browser)
+{
+    //Interact with page
+    var listFilterForm = browser.GetForm<ListFilterVM>(SampleListUIElementsIds.Filter);
+    listFilterForm.SetFieldValue(x => x.Name, "test");
+
+ 	//Perform action and wait until given element will change
+ 	browser.AffectElementWith(SampleListUIElementsIds.List, () => listFilterForm.ClickOnElementWithText("Search");)
 }
 ```
