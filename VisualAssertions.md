@@ -57,4 +57,4 @@ Screenshots are different. Details at http://maintainable-selenium.dashboard.sam
 TBA
 
 ###VisualAssertions Dashboard
-VisualAssertions comes with dedicated dashboard for managing screenshot patterns and test results. It's a mvc application fo IIS hosting. Currently dashboard application is published as a Web Deploy package.
+VisualAssertions comes with dedicated dashboard for managing screenshot patterns and test results. It's a mvc application fo IIS hosting. Currently dashboard application is published as a Web Deploy package. You can download it from [Releases page](https://github.com/cezarypiatek/MaintainableSelenium/releases)
