@@ -236,4 +236,7 @@ private static void TestAnimatedPage(IBrowserAdapter browser)
     browser.EnableAnimations()
 }
 ```
-It impacts only currently opened website and stop working when you navigate (implicitly or explicitly) to another page. Currently these methods can control JQuery and CSS animations. 
+It impacts only currently opened website and stop working when you navigate (implicitly or explicitly) to another page. Currently these methods can control JQuery and CSS animations.
+
+###Screenshots
+TBA 
