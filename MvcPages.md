@@ -50,7 +50,7 @@ Sample configuration in app.config
 ```
 
 Sample test with NUnit
-```cs
+```csharp
 [TestFixture]
 public class SampleFormTest
 {
@@ -69,7 +69,7 @@ public class SampleFormTest
 
 If you want to automatically save screenshot when exception occures use **BrowserAdapter.Execute** method to perform your  page interaction code
 
-```cs
+```csharp
 [TestFixture]
 public class SampleFormTest
 {
@@ -88,7 +88,7 @@ public class SampleFormTest
 ####Navigation
 In order to open given page in browser use **NavigateTo** function and pass an Expression which represents given controller's action
 
-```cs
+```csharp
 private static void OpenDocumentsList(IBrowserAdapter browser)
 {
 	browser.NavigateTo<DocumentsController>(c => c.Index());
@@ -96,20 +96,20 @@ private static void OpenDocumentsList(IBrowserAdapter browser)
 ```
 
 You can also reload current page
-```cs
+```csharp
 browser.RefreshPage();
 ```
 
 ####Mouse gestures
 Currently there is a support for the following mouse actions:
 
-```cs
+```csharp
 void ClickOn(string elementId);
 void HoverOn(string elementId);
 ```
 To support interaction which better reflects real user behaviour there are equivalent methods which accepts text within expected element
 
-```cs
+```csharp
 void ClickOnElementWithText(string text);
 void HoverOnElementWithText(string text);
 ```
@@ -118,7 +118,7 @@ void HoverOnElementWithText(string text);
 #### Interaction with form
 In ASP.NET MVC each form is associated with given ViewModel (or DTO). To interact with form you have to get form reference using **GetForm** ** method. Sample interaction with form can be perform as follows:
 
-```cs
+```csharp
 var loginForm = browser.GetForm<LoginUserDTO>(AuthenticationUIElementsIds.AuthenticationForm);
 loginForm.SetFieldValue(x => x.Login, "John Doe");
 loginForm.SetFieldValue(x => x.Password, "secret");
@@ -139,7 +139,7 @@ Each type of input has its own input adapter. Input adapter is nothing more than
 
 If you have custom types of inputs on your page you can create own input adapter to handle this type of input. You have create class that implements IFormInputAdapter interface with custom logic coresponding to your input type and register your input adapter. In order to register your input adapter you have to add an instence of your input adapter into **InputAdapters** collection in **BrowserAdapterConfig**
 
-~~~cs
+```csharp
 var browserAdapterConfig = new BrowserAdapterConfig()
 {
     InputAdapters = new List<IFormInputAdapter>()
@@ -158,7 +158,7 @@ using (var browser = BrowserAdapter.Create(browserAdapterConfig))
 	//Here you can perform your tests with custom input adapter
 }
 
-~~~
+```
 
 ####Set Retries
 Sometimes Selenium failed trying to set field value. To mitigate this nondeterministic failures MvcForms try to detect that situation on retry set field value. To be able to that input adapter must meet the folowing requirements:
@@ -170,7 +170,7 @@ By default MvcForms try to set field value three times. If it failed it throws *
 ####Wait for field value change
 In order to wait for field value change use **FieldValueWatcher**
 
-```cs
+```csharp
 //Start observing field value
 var amountGrossWatcher = sampleForm.GetFieldValueWatcher(x => x.AmountGross);
 
@@ -182,14 +182,14 @@ amountGrossWatcher.WaitForValueChange();
 ```
 You can also use a shorthand version as follows:
 
-```cs
+```csharp
 sampleForm.AffectValueWith(x => x.AmountGross, () => sampleForm.SetFieldValue(x => x.AmountNett, "23000", AfterFieldValueSet.Blur);
 ```
 
 ####Wait for content change
 If you want to wait for some DOM mutation (ex. replace or modification of content made by js/ajax) you can use a dedicated watcher that observes DOM changes. 
 
-```cs
+```csharp
 private static void TestListFilter(IBrowserAdapter browser)
 {    
     //Interact with page
@@ -209,7 +209,7 @@ private static void TestListFilter(IBrowserAdapter browser)
 
 Instead of creating watcher and awaiting each time you can use **AffectElementWith** method which represents pattern StartObserving-Perform-WaitForChange
 
-```cs
+```csharp
 private static void TestListFilter(IBrowserAdapter browser)
 {
     //Interact with page
@@ -224,7 +224,7 @@ private static void TestListFilter(IBrowserAdapter browser)
 ###Animations
 Sometimes animated elements may affect test stability (as also slow down test execution). You can turn off and on animations with **DisableAnimations()** and **EnableAnimations()** methods.
 
-```cs
+```csharp
 private static void TestAnimatedPage(IBrowserAdapter browser)
 {
     //Turn off animations
