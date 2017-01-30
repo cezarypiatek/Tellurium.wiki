@@ -22,7 +22,7 @@ VisualAssertios requires a database to store screenshot patterns as also test re
 ```
 
 Before you start any test you should initialize VisualAssertions as follows:
-```cs
+```csharp
 AssertView.Init(new VisualAssertionsConfig
 {
     BrowserName = "Chrome",
@@ -32,7 +32,7 @@ AssertView.Init(new VisualAssertionsConfig
 ```
 
 After that you should be able to perform visual assertion:
-```cs
+```csharp
 //Interact with UI
 
 AssertView.EqualsToPattern(browserCamera, "Before something");
