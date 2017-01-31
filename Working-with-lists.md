@@ -35,7 +35,7 @@ To get number of items use *Count* property.
         <td>Item 2</td><td><button>delete</button></td>
     </tr>
     <tr>
-        <td>Item 2</td><td><button>delete</button></td>
+        <td>Item 3</td><td><button>delete</button></td>
     </tr>
 </table>
 ```
@@ -43,4 +43,11 @@ To get number of items use *Count* property.
 ```csharp
 var list = browserAdapter.GetListWithId("SampleList");
 list[1].ClickOnElementWithText("delete");
+```
+or
+
+```csharp
+var list = browserAdapter.GetListWithId("SampleList");
+var item2 =list.FindItemWithText("Item 2");
+item2.ClickOnElementWithText("delete");
 ```
