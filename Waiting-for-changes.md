@@ -43,6 +43,6 @@ private static void TestListFilter(IBrowserAdapter browser)
     listFilterForm.SetFieldValue(x => x.Name, "test");
 
     //Perform action and wait until page will reload
-    browser.ReloadPageWith(() => listFilterForm.ClickOnElementWithText("Search");)
+    browser.ReloadPageWith(() => listFilterForm.ClickOnElementWithText("Search"));
 }
 ```
