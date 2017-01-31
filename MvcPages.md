@@ -6,4 +6,4 @@ The idea behind MvcPages is to used the same set of good practices from creating
 
 
 ###No more "StaleElementReferenceException"
-Most of the **BrowserAdapter** methods wraps under the hood *IWebElement* into **StableWebElement** which protects against *StaleElementReferenceException*. When the original reference is lost (for example given element was re-rendered or replaced by new one)  **StableWebElement** tries to reclaim reference to given element. It fails only when the element was completely removed or the locator is not valid anymore.
+Most of the **BrowserAdapter** methods wrap under the hood *IWebElement* into **StableWebElement** which protects against *StaleElementReferenceException*. When the original reference is lost (for example given element was re-rendered or replaced by new one)  **StableWebElement** tries to reclaim reference to given element. It fails only when the element was completely removed or the locator is not valid anymore.
