@@ -7,6 +7,7 @@ var list = browserAdapter.GetListWithId("SampleList");
 ```
 
 You can also convert an existing element (IPageFragment) to list using *ToWebList()* method.
+
 When you have WebList instance, you can access items using indexer notation
 
 
