@@ -1,4 +1,4 @@
-#### Interaction with form
+### Interaction with form
 In ASP.NET MVC each form is associated with given ViewModel (or DTO). To interact with form you have to get form reference using **GetForm** method. Sample interaction with form can be perform as follows:
 
 ```csharp
@@ -11,7 +11,7 @@ loginForm.ClickOnElementWithText("Sign in");
 Where **LoginUserDTO** is a model connected with your form.
 **AuthenticationUIElementsIds.AuthenticationForm** const holds string with form id. 
 
-####Handling different types of form inputs
+###Handling different types of form inputs
 In order to hadnle different types of form inputs MvcForms introduces notion of Input Adapters.
 Each type of input has its own input adapter. Input adapter is nothing more than implementation of **IFormInputAdapter** interface. MvcForms provides out of the box the following input adapters:
 - TextFormInputAdapter
@@ -43,14 +43,14 @@ using (var browser = BrowserAdapter.Create(browserAdapterConfig))
 
 ```
 
-####Set Retries
+###Set Retries
 Sometimes Selenium failed trying to set field value. To mitigate this nondeterministic failures MvcForms try to detect that situation on retry set field value. To be able to that input adapter must meet the folowing requirements:
 - Return **true** value from **SupportSetRetry()** method
 - Provide full implementation of **GetValue(IWebElement webElement)** method (should return the same value as he receive in **SetValue(IWebElement webElement, string value)** method.
 
 By default MvcForms try to set field value three times. If it failed it throws **UnableToSetFieldValueException**. You can change the number of tries by setting **NumberOfInputSetRetries** property on  **BrowserAdapterConfig** (0 means that there will be no retries and the exception will not be throw if it fails)
 
-####Wait for field value change
+###Wait for field value change
 In order to wait for field value change use **FieldValueWatcher**
 
 ```csharp
