@@ -48,6 +48,6 @@ or
 
 ```csharp
 var list = browserAdapter.GetListWithId("SampleList");
-var item2 =list.FindItemWithText("Item 2");
+var item2 = list.FindItemWithText("Item 2");
 item2.ClickOnElementWithText("delete");
 ```
