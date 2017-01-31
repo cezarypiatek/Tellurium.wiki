@@ -1,2 +1,2 @@
-*[MvcPages]
-    *[MvcPages Quick Setup](Quick Setup)
+* [[MvcPages]]
+   * [MvcPages Quick Setup](Quick Setup)
