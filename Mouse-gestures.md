@@ -9,5 +9,7 @@ To support interaction which better reflects real user behaviour there are equiv
 
 ```csharp
 void ClickOnElementWithText(string text);
+void ClickOnElementWithPartialText(string text);
 void HoverOnElementWithText(string text);
+void HoverOnElementWithPartialText(string text);
 ```
