@@ -32,3 +32,17 @@ private static void TestListFilter(IBrowserAdapter browser)
  	browser.AffectElementWith(SampleListUIElementsIds.List, () => listFilterForm.ClickOnElementWithText("Search");)
 }
 ```
+
+If given action can cause a page reload you can use **ReloadPageWith** method
+
+```csharp
+private static void TestListFilter(IBrowserAdapter browser)
+{
+    //Interact with page
+    var listFilterForm = browser.GetForm<ListFilterVM>(SampleListUIElementsIds.Filter);
+    listFilterForm.SetFieldValue(x => x.Name, "test");
+
+    //Perform action and wait until page will reload
+    browser.ReloadPageWith(() => listFilterForm.ClickOnElementWithText("Search");)
+}
+```
