@@ -17,8 +17,8 @@ list[1] //access second child
 
 or one of special methods
 ```csharp
-list.first() //access first child
-list.last() //access last child
+list.First() //access first child
+list.Last() //access last child
 list.FindItemWithText("Example child") //access child containing text 'Example child'
 ```
 
