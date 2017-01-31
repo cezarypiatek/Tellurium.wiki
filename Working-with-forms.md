@@ -1,5 +1,5 @@
 #### Interaction with form
-In ASP.NET MVC each form is associated with given ViewModel (or DTO). To interact with form you have to get form reference using **GetForm** ** method. Sample interaction with form can be perform as follows:
+In ASP.NET MVC each form is associated with given ViewModel (or DTO). To interact with form you have to get form reference using **GetForm** method. Sample interaction with form can be perform as follows:
 
 ```csharp
 var loginForm = browser.GetForm<LoginUserDTO>(AuthenticationUIElementsIds.AuthenticationForm);
