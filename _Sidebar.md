@@ -8,3 +8,6 @@
    * [Screenshots](Screenshots)
 
 * [[VisualAssertions]]
+   * [Quick Setup](VisualAssertions Quick Setup)
+   * [TeamCity integration](VisualAssertions TeamCity Integration)
+   * [Dashboard](VisualAssertions Dashboard)
