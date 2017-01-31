@@ -28,9 +28,15 @@ To get number of items use *Count* property.
 
 ```html
 <table id="SampleList">
-    <tr><td>Item 1</td><td><button>delete</button></td></tr>
-    <tr><td>Item 2</td><td><button>delete</button></td></tr>
-    <tr><td>Item 2</td><td><button>delete</button></td></tr>
+    <tr>
+        <td>Item 1</td><td><button>delete</button></td>
+    </tr>
+    <tr>
+        <td>Item 2</td><td><button>delete</button></td>
+    </tr>
+    <tr>
+        <td>Item 2</td><td><button>delete</button></td>
+    </tr>
 </table>
 ```
 
