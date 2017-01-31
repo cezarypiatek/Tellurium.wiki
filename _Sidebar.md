@@ -7,3 +7,4 @@
    * [Waiting for changes](Waiting for changes)
    * [Screenshots](Screenshots)
 
+* [[VisualAssertions]]
