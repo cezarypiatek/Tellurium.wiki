@@ -44,11 +44,11 @@ using (var browser = BrowserAdapter.Create(browserAdapterConfig))
 ```
 
 ###Set Retries
-Sometimes Selenium failed trying to set field value. To mitigate this nondeterministic failures MvcForms try to detect that situation on retry set field value. To be able to that input adapter must meet the folowing requirements:
+Sometimes Selenium failed trying to set field value. To mitigate this non-deterministic failures MvcForms tries to detect that situation and retries set field value. To be able to do that input adapter must meet the following requirements:
 - Return **true** value from **SupportSetRetry()** method
 - Provide full implementation of **GetValue(IWebElement webElement)** method (should return the same value as he receive in **SetValue(IWebElement webElement, string value)** method.
 
-By default MvcForms try to set field value three times. If it failed it throws **UnableToSetFieldValueException**. You can change the number of tries by setting **NumberOfInputSetRetries** property on  **BrowserAdapterConfig** (0 means that there will be no retries and the exception will not be throw if it fails)
+By default MvcForms tries to set field value three times. If it failed it throws **UnableToSetFieldValueException**. You can change the number of tries by setting **NumberOfInputSetRetries** property on  **BrowserAdapterConfig** (0 means that there will be no retries and the exception will not be throw if it fails)
 
 ###Wait for field value change
 In order to wait for field value change use **FieldValueWatcher**
