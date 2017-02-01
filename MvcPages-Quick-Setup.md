@@ -19,7 +19,7 @@
       https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
   
   You can automatically download driver using **Install-SeleniumWebDriver** command from Nuget package console
-  ```ps
+  ```powershell
   	Install-SeleniumWebDriver -Browser Chrome
 ```
 6. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **mantainableSeleniumConfiguration** section in app.config.
