@@ -1,1 +1,1 @@
-Welcome to the MaintainableSelenium wiki!
+Welcome to the *Tellurium* wiki!
