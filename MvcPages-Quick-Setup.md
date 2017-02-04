@@ -32,7 +32,7 @@ Sample configuration in app.config
 <configuration>
   <configSections>
     <section name="telluriumConfiguration"
-    type="Tellurium.MvcPages.MantainableSeleniumConfigurationSection, Tellurium.MvcPages"/>
+    type="Tellurium.MvcPages.TelluriumConfigurationSection, Tellurium.MvcPages"/>
   </configSections>
   <telluriumConfiguration
     browser="Chrome"
