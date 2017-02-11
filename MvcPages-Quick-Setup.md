@@ -31,8 +31,8 @@ Sample configuration in app.config
 ```xml
 <configuration>
   <configSections>
-    <section name="telluriumConfiguration"
-    type="Tellurium.MvcPages.TelluriumConfigurationSection, Tellurium.MvcPages"/>
+    <section name="telluriumConfiguration" 
+             type="Tellurium.MvcPages.Configuration.TelluriumConfigurationSection, Tellurium.MvcPages" />
   </configSections>
   <telluriumConfiguration
     browser="Chrome"
