@@ -7,6 +7,7 @@
    * [Animations](Animations)
    * [Waiting for changes](Waiting for changes)
    * [Screenshots](Screenshots)
+   * [TeamCity integration](MvcPages TeamCity integration)
 
 * [[VisualAssertions]]
    * [Quick Setup](VisualAssertions Quick Setup)
