@@ -16,7 +16,7 @@ private static void TestAnimatedPage(IBrowserAdapter browser)
 It impacts only currently opened website and stop working when you navigate (implicitly or explicitly) to another page. To disable animations globally set **animationsDisabled** flag in configuration
 
 ```xml
-<maintainableSeleniumConfiguration animationsDisabled="true" />
+<telluriumConfiguration animationsDisabled="true" />
 ```
 
 or explicitly when creating **BrowserAdapterConfig** instance
