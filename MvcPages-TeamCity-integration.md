@@ -1,4 +1,4 @@
-When exception occurs during test, Tellurium takes a screenshot of currently opened page and create error report file. Error report contains screenshots and stacktraces as well. When tests are run under TeamCity, Tellurium automatically uploads the screenshots and report file as the build artifacts. You can add error report as custom report tab in build configuration
+When exception occurs during test, Tellurium takes a screenshot of currently opened page and create error report file. Error report contains screenshots and stacktraces as well. When tests are run under TeamCity, Tellurium automatically uploads the screenshots and the report file as the build artifacts. You can add error report as a custom report tab in build configuration
 
 ![report tab config](https://github.com/cezarypiatek/Tellurium/raw/master/Doc/Tellurium_TC_report_tab_config.jpg)
 
