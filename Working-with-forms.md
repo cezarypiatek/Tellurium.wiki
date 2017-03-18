@@ -20,7 +20,7 @@ loginForm.ClickOnElementWithText("Sign in");
 Where **LoginUserDTO** is a model connected with your form.
 **AuthenticationUIElementsIds.AuthenticationForm** const holds string with form id. 
 
-###Handling different types of form inputs
+### Handling different types of form inputs
 In order to handle different types of form inputs MvcForms introduces notion of Input Adapters.
 Each type of input has its own input adapter. Input adapter is nothing more than implementation of **IFormInputAdapter** interface.
 
@@ -64,14 +64,14 @@ using (var browserAdapter = BrowserAdapter.Create(browserAdapterConfig))
 
 ```
 
-###Set Retries
+### Set Retries
 Sometimes Selenium fails trying to set field value. To mitigate this non-deterministic failures MvcForms tries to detect that situation and retries setting field value. To be able to do that input adapter must meet the following requirements:
 - Return **true** value from **SupportSetRetry()** method
 - Provide full implementation of **GetValue(IWebElement webElement)** method (should return the same value as received in **SetValue(IWebElement webElement, string value)** method.
 
 By default MvcForms tries to set field value three times. If it fails it throws **UnableToSetFieldValueException**. You can change the number of attemps by setting **NumberOfInputSetRetries** property on  **BrowserAdapterConfig** (0 means that there will be no retries and the exception will not be thrown if it fails)
 
-###Wait for field value change
+### Wait for field value change
 In order to wait for field value change use **FieldValueWatcher**
 
 ```csharp
