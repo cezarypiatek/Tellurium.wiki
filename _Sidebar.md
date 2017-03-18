@@ -1,7 +1,7 @@
 * [[MvcPages]]
-   * [Quick Setup](MvcPages Quick Setup)
+   * [Quick Setup](MvcPages-Quick-Setup)
    * [Navigation](Navigation)
-   * [Mouse gestures](Mouse gestures)
+   * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working with forms)
    * [Working with lists](Working with lists)
    * [Animations](Animations)
