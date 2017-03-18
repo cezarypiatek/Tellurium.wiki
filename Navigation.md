@@ -1,4 +1,4 @@
-####Navigation
+#### Navigation
 In order to open given page in browser use **NavigateTo** function 
 
 ```csharp
