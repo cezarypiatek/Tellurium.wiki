@@ -1,4 +1,4 @@
-####Mouse gestures
+#### Mouse gestures
 Currently there is a support for the following mouse actions:
 
 ```csharp
