@@ -1,4 +1,4 @@
-####Wait for content change
+#### Wait for content change
 If you want to wait for some DOM mutation (ex. replace or modification of content made by js/ajax) you can use a dedicated watcher that observes DOM changes. 
 
 ```csharp
