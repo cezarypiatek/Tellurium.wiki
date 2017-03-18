@@ -1,4 +1,4 @@
-###Animations
+### Animations
 Sometimes animated elements may affect test stability (as also slow down test execution). You can turn off and on animations with **DisableAnimations()** and **EnableAnimations()** methods. Currently these methods can control JQuery and CSS animations.
 
 ```csharp
