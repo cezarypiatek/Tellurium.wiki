@@ -1,4 +1,4 @@
-##Quick setup
+## Quick setup
 VisualAssertios requires a database to store screenshot patterns as also test results. It uses NHibernate as an ORM so it requires NHibernate configuration in tests app.config
 
 ```xml
