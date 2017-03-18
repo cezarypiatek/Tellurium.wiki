@@ -24,7 +24,7 @@ list.FindItemWithText("Example child") //access child containing text 'Example c
 
 To get number of items use *Count* property.
 
-###Example: Click delete button in second row
+### Example: Click delete button in second row
 
 ```html
 <table id="SampleList">
