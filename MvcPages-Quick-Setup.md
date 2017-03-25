@@ -19,9 +19,19 @@
       https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
   
   You can automatically download driver using **Install-SeleniumWebDriver** command from Nuget package console
-  ```powershell
+```powershell
   	Install-SeleniumWebDriver -Browser Chrome
 ```
+You can also download drivers as a nuget packages:
+
+* https://www.nuget.org/packages/Selenium.WebDriver.IEDriver/
+* https://www.nuget.org/packages/Selenium.WebDriver.ChromeDriver/
+* https://www.nuget.org/packages/Selenium.WebDriver.MicrosoftWebDriver/
+* https://www.nuget.org/packages/Selenium.WebDriver.PhantomJS.Xplatform/
+* https://www.nuget.org/packages/Selenium.Firefox.WebDriver/
+* https://www.nuget.org/packages/Selenium.WebDriver.GeckoDriver.Win64/
+* https://www.nuget.org/packages/Selenium.WebDriver.GeckoDriver.Win32/
+
 6. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **telluriumConfiguration** section in app.config.
 7. Create BrowserAdapter using configuration.
 8. Perform UI interaction using BrowserAdapter instance.
