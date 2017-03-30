@@ -1,4 +1,18 @@
 #### Navigation
+First of all you have to define application root url in **BrowserAdapterConfig**
+
+```csharp
+var browserAdapterConfig = new BrowserAdapterConfig()
+{
+    PageUrl = "http://my.website.lan:5000"
+};
+```
+
+or using configuration file:
+```xml
+<telluriumConfiguration pageUrl="http://my.website.lan:5000" />
+```
+
 In order to open given page in browser use **NavigateTo** function 
 
 ```csharp
