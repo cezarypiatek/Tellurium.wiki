@@ -28,8 +28,20 @@ private static void TestListFilter(IBrowserAdapter browser)
     var listFilterForm = browser.GetForm<ListFilterVM>(SampleListUIElementsIds.Filter);
     listFilterForm.SetFieldValue(x => x.Name, "test");
 
- 	//Perform action and wait until given element will change
- 	browser.AffectElementWith(SampleListUIElementsIds.List, () => listFilterForm.ClickOnElementWithText("Search");)
+    //Perform action and wait until given element will change
+    browser.AffectElementWith(SampleListUIElementsIds.List, () => listFilterForm.ClickOnElementWithText("Search"));
+}
+```
+To await for page fragment changes use **AffectWith** method
+
+```csharp
+private static void TestListDeleteItem(IBrowserAdapter browser)
+{
+    var list = browserAdapter.GetListWithId("SampleList");
+    var itemToDelete = list.FindItemWithText("Item to delete");
+
+    //Perform action and wait until given element will change
+    list.AffectWith(() => itemToDelete.ClickOnElementWithText("Delete"));
 }
 ```
 
