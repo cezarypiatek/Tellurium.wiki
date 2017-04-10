@@ -27,17 +27,17 @@ To get number of items use *Count* property.
 ### Example: Click delete button in second row
 
 ```html
-<table id="SampleList">
-    <tr>
-        <td>Item 1</td><td><button>delete</button></td>
-    </tr>
-    <tr>
-        <td>Item 2</td><td><button>delete</button></td>
-    </tr>
-    <tr>
-        <td>Item 3</td><td><button>delete</button></td>
-    </tr>
-</table>
+<ul id="SampleList">
+    <li>
+        Item 1 <button>delete</button>
+    </li>
+    <li>
+        Item 2 <button>delete</button>
+    </li>
+    <li>
+        Item 3 <button>delete</button>
+    </li>
+</ul>
 ```
 
 ```csharp
