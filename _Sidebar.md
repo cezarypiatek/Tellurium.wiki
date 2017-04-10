@@ -4,6 +4,7 @@
    * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working-with-forms)
    * [Working with lists](Working-with-lists)
+   * [Working with tables](Working-with-tables)
    * [Animations](Animations)
    * [Waiting for changes](Waiting-for-changes)
    * [Screenshots](Screenshots)
