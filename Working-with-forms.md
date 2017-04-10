@@ -39,6 +39,7 @@ MvcForms provides out of the box the following input adapters:
 - SelectFormInputAdapter
 - RadioFormInputAdapter
 - CheckboxFormInputAdapter
+- FileFormInputAdapter
 - HiddenFormInputAdapter
 
 If you have custom types of inputs on your page you can create your own input adapter to handle this type of input. You have to create a class that implements IFormInputAdapter interface with custom logic corresponding to your input type and register your input adapter. In order to register your input adapter you have to add an instance of your input adapter into **InputAdapters** collection in **BrowserAdapterConfig**
@@ -53,6 +54,7 @@ var browserAdapterConfig = new BrowserAdapterConfig()
         new SelectFormInputAdapter(),
         new CheckboxFormInputAdapter(),
         new RadioFormInputAdapter(),
+        new FileFormInputAdapter(),
         new HiddenFormInputAdapter()
     };
 };
