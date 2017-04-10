@@ -3,7 +3,7 @@
    * [Navigation](Navigation)
    * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working-with-forms)
-   * [File uploading](File-Upload)
+   * [File uploading](File-Uploading)
    * [Working with lists](Working-with-lists)
    * [Working with tables](Working-with-tables)
    * [Animations](Animations)
