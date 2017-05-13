@@ -6,6 +6,7 @@
    * [File uploading](File-Uploading)
    * [Working with lists](Working-with-lists)
    * [Working with tables](Working-with-tables)
+   * [Working with trees](Working-with-trees)
    * [Animations](Animations)
    * [Waiting for changes](Waiting-for-changes)
    * [Screenshots](Screenshots)
