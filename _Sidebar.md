@@ -1,5 +1,6 @@
 * [[MvcPages]]
    * [Quick Setup](MvcPages-Quick-Setup)
+   * [Driver installation](Driver-installation)
    * [Navigation](Navigation)
    * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working-with-forms)
