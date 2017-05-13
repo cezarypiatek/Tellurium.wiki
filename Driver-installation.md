@@ -1,17 +1,23 @@
 Download Selenium driver for your browser:
 * Firefox
-  Selenium support Firefox out of the box. You don't need to download anything.
+	
+	Selenium support Firefox out of the box. You don't need to download anything.
 * Chrome
-  http://chromedriver.storage.googleapis.com/index.html
+	
+	http://chromedriver.storage.googleapis.com/index.html
 * InternetExplorer
-  http://selenium-release.storage.googleapis.com/index.html
+	
+	http://selenium-release.storage.googleapis.com/index.html
 * Opera
-  https://github.com/operasoftware/operachromiumdriver/releases
+	
+	https://github.com/operasoftware/operachromiumdriver/releases
 * PhantomJS
-  http://phantomjs.org/download.html
-  PhantomJS containst embeded selenium driver (GhostDriver)
+	
+	http://phantomjs.org/download.html
+	PhantomJS containst embeded selenium driver (GhostDriver)
 * Edge
-  https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
+	
+	https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
 
   
 You can automatically download driver using **Install-SeleniumWebDriver** command from Nuget package console
