@@ -7,7 +7,9 @@ var tree = browserAdapter.GetTreeWithId("SampleTree");
 ```
 
 You can also convert an existing element (IPageFragment) to list using ToWebTree() method.
-Navigation through tree structure is analogical to WebList. By default WebTree uses tag name to locate sublists. If you are using divs instead of ul/ol tags to build your tree structure you have to provide additional parameter to GetTreeWithId function for example for structure like that
+Navigation through tree structure is analogical to WebList. 
+
+By default WebTree uses tag name to locate sublists. If you are using divs instead of ul/ol tags to build your tree structure you have to provide additional parameter to GetTreeWithId function. For example for structure like that
 
 ```html
 <div id="SampleTree">
