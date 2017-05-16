@@ -2,7 +2,7 @@
 1. Create UnitTest project.
 2. Add reference to your Web project.
 3. Add reference to your favourite test freamework (NUnit, XUnit, MSTest etc.).
-4. Install Tellurium.MvcPages from Nuget
+4. Install [Tellurium.MvcPages](https://www.nuget.org/packages/Tellurium.MvcPages/) from Nuget
 5. Install selenium driver for your browser (See more details in [Driver installation](Driver-installation))
 6. Set "Copy to Output Directory" for each driver file to "Copy i newer".
 7. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **telluriumConfiguration** section in app.config.
