@@ -16,24 +16,24 @@ Navigation through tree structure is analogical to WebList. By default WebTree u
 		<div class="subtree">
 			<div class="node">
 				<div>Node 11</div>					
-			<div>
+			</div>
 			<div class="node">
 				<div>Node 12</div>
-			<div>
+			</div>
 		</div>
-	<div>
+	</div>
 	<div class="node">
 		<div>Node 2</div>
 		<div class="subtree">
 			<div class="node">
 				<div>Node 21</div>					
-			<div>
+			</div>
 			<div class="node">
 				<div>Node 22</div>
-			<div>
+			</div>
 		</div>
-	<div>
-</div>	
+	</div>
+</div>
 ```
 use the following set of parameters
 
