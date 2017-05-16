@@ -4,9 +4,10 @@
 3. Add reference to your favourite test freamework (NUnit, XUnit, MSTest etc.).
 4. Install Tellurium.MvcPages from Nuget
 5. Install selenium driver for your browser (See more details in [Driver installation](Driver-installation))
-6. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **telluriumConfiguration** section in app.config.
-7. Create BrowserAdapter using configuration.
-8. Perform UI interaction using BrowserAdapter instance.
+6. Set "Copy to Output Directory" for each driver file to "Copy i newer".
+7. Create BrowserAdapterConfig. You can create BrowserAdapterConfig explicitly or from **telluriumConfiguration** section in app.config.
+8. Create BrowserAdapter using configuration.
+9. Perform UI interaction using BrowserAdapter instance.
 
 Sample configuration in app.config
 
