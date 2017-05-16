@@ -10,30 +10,30 @@ You can also convert an existing element (IPageFragment) to list using ToWebTree
 Navigation through tree structure is analogical to WebList. By default WebTree uses tag name to locate sublists. If you are using divs instead of ul/ol tags to build your tree structure you have to provide additional parameter to GetTreeWithId function for example for structure like that
 
 ```html
-	<div id="SampleTree">
-		<div class="node">
-			<div>Node 1</div>
-			<div class="subtree">
-				<div class="node">
-					<div>Node 11</div>					
-				<div>
-				<div class="node">
-					<div>Node 12</div>
-				<div>
-			</div>
-		<div>
-		<div class="node">
-			<div>Node 2</div>
-			<div class="subtree">
-				<div class="node">
-					<div>Node 21</div>					
-				<div>
-				<div class="node">
-					<div>Node 22</div>
-				<div>
-			</div>
-		<div>
-	</div>
+<div id="SampleTree">
+	<div class="node">
+		<div>Node 1</div>
+		<div class="subtree">
+			<div class="node">
+				<div>Node 11</div>					
+			<div>
+			<div class="node">
+				<div>Node 12</div>
+			<div>
+		</div>
+	<div>
+	<div class="node">
+		<div>Node 2</div>
+		<div class="subtree">
+			<div class="node">
+				<div>Node 21</div>					
+			<div>
+			<div class="node">
+				<div>Node 22</div>
+			<div>
+		</div>
+	<div>
+</div>	
 ```
 use the following set of parameters
 
