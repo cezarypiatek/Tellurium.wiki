@@ -89,5 +89,5 @@ amountGrossWatcher.WaitForValueChange();
 You can also use the following shorthand version:
 
 ```csharp
-sampleForm.AffectValueWith(x => x.AmountGross, () => sampleForm.SetFieldValue(x => x.AmountNett, "23000", AfterFieldValueSet.Blur);
+sampleForm.AffectValueWith(x => x.AmountGross, () => sampleForm.SetFieldValue(x => x.AmountNett, "23000", AfterFieldValueSet.Blur));
 ```
