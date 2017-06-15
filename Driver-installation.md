@@ -1,7 +1,9 @@
 Download Selenium driver for your browser:
 * Firefox
 	
-	Selenium support Firefox out of the box. You don't need to download anything.
+	Selenium 2.X supports Firefox out of the box. You don't need to download anything. 
+        For Selenium 3.X use Geckodriver
+        https://github.com/mozilla/geckodriver/releases
 * Chrome
 	
 	http://chromedriver.storage.googleapis.com/index.html
