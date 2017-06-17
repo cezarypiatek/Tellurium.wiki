@@ -23,7 +23,7 @@ Download Selenium driver for your browser:
 	https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
 
 ## Automatic installation  
-You can automatically install drivers using SeleniumDriverInstaller powershell module. Currently this module is available as [nuget package](https://www.nuget.org/packages/Tellurium.SeleniumDriverInstaller/) and the source could be found [here](https://github.com/cezarypiatek/Tellurium/blob/master/Src/Tools/SeleniumDriverInstaller.psm1). SeleniumDriverInstaller downloads webdrivers from theirs official sources (listed in "Manual installation" section)
+You can automatically install drivers using *SeleniumDriverInstaller* powershell module. Currently this module is available as [nuget package](https://www.nuget.org/packages/Tellurium.SeleniumDriverInstaller/) and the source could be found [here](https://github.com/cezarypiatek/Tellurium/blob/master/Src/Tools/SeleniumDriverInstaller.psm1). *SeleniumDriverInstaller* downloads webdrivers from theirs official sources (listed in "Manual installation" section)
 
 In order to check available driver's versions invoke the following command from powershell (or Nuget package console)
 
@@ -60,6 +60,7 @@ Use *Platform* and *Version* parameters to select particular driver
 Install-SeleniumWebDriver -Browser Chrome -Platform win32 -Version 2.30
 ```
 
+### Other Sources
 You can also download drivers as a nuget packages (WARNING: this packages are not official):
 
 * https://www.nuget.org/packages/Selenium.WebDriver.IEDriver/
