@@ -54,7 +54,7 @@ To install newest version of given driver invoke command
 ```powershell
 Install-SeleniumWebDriver -Browser Chrome
 ```
-Use *Platform* and *Version* parameters to select particular driver
+Use *Platform* and *Version* parameters to select particular driver's release
 
 ```powershell
 Install-SeleniumWebDriver -Browser Chrome -Platform win32 -Version 2.30
