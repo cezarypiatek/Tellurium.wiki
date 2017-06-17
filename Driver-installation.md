@@ -1,3 +1,4 @@
+## Manual installation
 Download Selenium driver for your browser:
 * Firefox
 	
@@ -21,11 +22,44 @@ Download Selenium driver for your browser:
 	
 	https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/#downloads
 
-  
-You can automatically download driver using **Install-SeleniumWebDriver** command from Nuget package console
+## Automatic installation  
+You can automatically install drivers using [SeleniumDriverInstaller](https://www.nuget.org/packages/Tellurium.SeleniumDriverInstaller/) package. SeleniumDriverInstaller downloads drivers from theirs official sources (listed in "Manual installation" section)
+
+In order to check available driver's versions invoke the following command from powershell (or Nuget package console)
+
 ```powershell
-  	Install-SeleniumWebDriver -Browser Chrome
+Get-SeleniumWebDriverVersions -Browser Chrome
 ```
+this should result with
+```plaintext
+Driver Version Platform
+------ ------- --------
+Chrome 2.30    win32
+Chrome 2.30    mac64
+Chrome 2.30    linux64
+Chrome 2.30    linux32
+Chrome 2.29    win32
+Chrome 2.29    mac64
+Chrome 2.29    linux64
+Chrome 2.29    linux32
+Chrome 2.28    win32
+Chrome 2.28    mac64
+Chrome 2.28    linux64
+Chrome 2.28    linux32
+Chrome 2.27    win32
+Chrome 2.27    mac64
+```
+
+To install newest version of given driver invoke command 
+```powershell
+Install-SeleniumWebDriver -Browser Chrome
+```
+Use *Platform* and *Version* parameters to select particular driver
+
+```powershell
+Install-SeleniumWebDriver -Browser Chrome -Platform win32 -Version 2.30
+```
+
 You can also download drivers as a nuget packages (WARNING: this packages are not official):
 
 * https://www.nuget.org/packages/Selenium.WebDriver.IEDriver/
