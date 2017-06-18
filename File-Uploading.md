@@ -21,5 +21,5 @@ This adapter does two things:
 
 If you have customized file input and **FileFormInputAdapter** is unable to open "File open dialog" you can inherit from  **FileFormInputAdapter** and override *OpenFileSelectDialog* method which is responsible for opening window for selecting files.
 
-### Caution: File upload could not work on Windows 10 and Windows 2016 because of bug that prevents access to keyboard in session 0. 
+### Caution: File upload could not work on Windows 10 and Windows 2016 because of bug that breaks access to keyboard in session 0. 
 More details could be found here https://social.technet.microsoft.com/Forums/en-US/b4e29d63-3b66-4d63-be50-207aff7d6001/no-mouse-or-keyboard-access-in-session-0?forum=win10itprogeneral
