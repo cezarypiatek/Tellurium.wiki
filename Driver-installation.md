@@ -60,6 +60,8 @@ Use *Platform* and *Version* parameters to select particular driver's release
 Install-SeleniumWebDriver -Browser Chrome -Platform win32 -Version 2.30
 ```
 
+Important: This installer works only with Powershell 5 (and newer). Check $PSVersion variable to get info about installed Powershell version.
+
 ### Other Sources
 You can also download drivers as a nuget packages (WARNING: this packages are not official):
 
