@@ -44,8 +44,22 @@ private static void TestListDeleteItem(IBrowserAdapter browser)
     list.AffectWith(() => itemToDelete.ClickOnElementWithText("Delete"));
 }
 ```
+By default all of above methods watch for any changes on give element as also on subtree. If you are only interested in changes which occur directly on given element (for example full content replace) set **watchSubtree** parameter to **false**.
 
-If given action can cause a page reload you can use **ReloadPageWith** method
+```csharp
+private static void TestFormSubmit(IBrowserAdapter browser)
+{
+    //Interact with page
+    var form = browser.GetForm<ApplicationVM>("SampleForm");
+    form.SetFieldValue(x => x.Name, "test");
+
+    //Perform action and wait until content of element with id "SampleFormContainer" is replaced
+    browser.AffectElementWith("SampleFormContainer", ()=> form.ClickOnElementWithTex("Submit"), watchSubtree: false)
+}
+```
+
+
+If given action can cause a page reload you should use **ReloadPageWith** method
 
 ```csharp
 private static void TestListFilter(IBrowserAdapter browser)
