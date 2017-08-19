@@ -2,6 +2,7 @@
    * [Quick Setup](MvcPages-Quick-Setup)
    * [Driver installation](Driver-installation)
    * [Navigation](Navigation)
+   * [Locating page fragments](Locating-page-fragments)
    * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working-with-forms)
    * [File uploading](File-Uploading)
