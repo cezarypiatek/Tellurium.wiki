@@ -53,7 +53,8 @@ private static void TestFormSubmit(IBrowserAdapter browser)
     var form = browser.GetForm<ApplicationVM>("SampleForm");
     form.SetFieldValue(x => x.Name, "test");
 
-    //Perform action and wait until content of element with id "SampleFormContainer" is replaced
+    //Perform action and wait until content of element with id "SampleFormContainer" is replaced.
+    //All changes inside subtree (for example attributes' modification on inputs cause by validation mechanism) will be ignored.
     browser.AffectElementWith("SampleFormContainer", ()=> form.ClickOnElementWithTex("Submit"), watchSubtree: false)
 }
 ```
