@@ -20,6 +20,16 @@ loginForm.ClickOnElementWithText("Sign in");
 Where **LoginUserDTO** is a model connected with your form.
 **AuthenticationUIElementsIds.AuthenticationForm** const holds string with form id. 
 
+To provide more user oriented approach, there are also a methods to access form's fields based on label text.
+
+```csharp
+var loginForm = browserAdapter.GetForm("RegistrationForm");
+loginForm.SetFieldValueByLabel("First name", "John");
+loginForm.SetFieldValueByLabel("Last name", "Doe");
+loginForm.ClickOnElementWithText("Register");
+```
+This mechanism assumes that your form's labels have properly set the 'for' attributes.
+
 ### Handling different types of form inputs
 In order to handle different types of form inputs MvcForms introduces notion of Input Adapters.
 Each type of input has its own input adapter. Input adapter is nothing more than implementation of **IFormInputAdapter** interface.
