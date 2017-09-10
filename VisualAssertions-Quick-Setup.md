@@ -64,3 +64,15 @@ using (var browserAdapter = BrowserAdapter.Create(browserAdapterConfig))
 	AssertView.EqualsToPattern(browserAdapter, "Main page");                
 }
 ```
+
+You can also assert a certain area instead of the whole page. AssertView should be able to take screenshot of PageFragment
+
+```csharp
+using (var browserAdapter = BrowserAdapter.Create(browserAdapterConfig))
+{
+	browserAdapter.NavigateTo("TestForms/Index/");
+        var detinationForm = browserAdapter.GetForm<SampleFormViewModel>(FormsIds.TestFormDst);
+	//Compare screenshot of the form area
+        AssertView.EqualsToPattern(detinationForm, "Destination form");   
+}
+```
