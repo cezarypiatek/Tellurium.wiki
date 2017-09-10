@@ -39,3 +39,28 @@ AssertView.EqualsToPattern(browserCamera, "After something");
 ```
 **AssertView** contains non-blocking assertions. What does mean? It simply report to VisualAssertions DB test result and continue test execution. It could be treated as some kind of quality gate.
 VisualAssertions can be used independently of Selenium framework. It relys on simple **IBrowserCamera** interface. If your are able to provide implementation of **IBrowserCamera** then you could use VisualAssertions with other UI frameworks (ex. UI Automation). To make it easy for testing web application, BrowserAdapter from MaintainableSelenium.MvcForms package implements IBrowserCamera interface.
+
+```csharp
+//Initialize MvcPages
+var browserAdapterConfig = BrowserAdapterConfig.FromAppConfig(TestContext.CurrentContext.TestDirectory);
+
+//Initialize VisualAssertions
+AssertView.Init(new VisualAssertionsConfig
+{
+	BrowserName = browserAdapterConfig.BrowserType.ToString(),
+	ProjectName = "Sample Project",
+	ScreenshotCategory = "Sample Form",
+	TestOutputWriter = TestContext.Progress.WriteLine,
+	ProcessScreenshotsAsynchronously = true
+});
+
+
+//Prepare infrastructure for test
+using (var browserAdapter = BrowserAdapter.Create(browserAdapterConfig))
+{
+	browserAdapter.NavigateTo("TestForms/Index/");
+	
+	//Compare screenshot with pattern
+	AssertView.EqualsToPattern(browserAdapter, "Main page");                
+}
+```
