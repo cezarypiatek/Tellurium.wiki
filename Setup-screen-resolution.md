@@ -19,11 +19,12 @@ sc start UI0Detect
 In order to setup screen resolution in session 0 follow this steps
 1) Run your UT Tests
 2) Run "Remote desktop connection" settings and go to Display tab. Set the resolution and click "Connect"
+
    ![](https://github.com/cezarypiatek/Tellurium/raw/master/Doc/remotedesktopscreen.jpg)
 3) You should get notification from "Interactive Service Detection". Click "View message" option.
       ![](https://github.com/cezarypiatek/Tellurium/raw/master/Doc/ui0detect-popup.png)
 
- If you don't  get this notification run the following command from command line
+   If you don't  get this notification run the following command from command line
 ```shell
 rundll32 winsta.dll,WinStationSwitchToServicesSession
 ```
