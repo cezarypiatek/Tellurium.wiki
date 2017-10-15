@@ -16,5 +16,6 @@
 
 * [[VisualAssertions]]
    * [Quick Setup](VisualAssertions-Quick-Setup)
+   * [Setup screen resolution](Setup-screen-resolution)
    * [TeamCity integration](VisualAssertions-TeamCity-Integration)
    * [Dashboard](VisualAssertions-Dashboard)
