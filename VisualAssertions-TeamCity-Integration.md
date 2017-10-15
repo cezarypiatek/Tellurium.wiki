@@ -6,5 +6,3 @@ If you defined in build configuration an enviroment variable named **env.Telluri
 ```plaintext
 Screenshots are different. Details at http://tellurium.dashboard.sample.pl:8052/Home/GetTestResultPreview?testSessionId=379379&patternId=300300
 ```
-### Setup screen resolution
-TBA
