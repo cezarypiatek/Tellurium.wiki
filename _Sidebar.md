@@ -6,6 +6,7 @@
    * [Mouse gestures](Mouse-gestures)
    * [Working with forms](Working-with-forms)
    * [File uploading](File-Uploading)
+   * [File downloading](File-Downloading)
    * [Working with lists](Working-with-lists)
    * [Working with tables](Working-with-tables)
    * [Working with trees](Working-with-trees)
